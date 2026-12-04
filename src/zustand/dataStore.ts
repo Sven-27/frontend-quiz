@@ -9,7 +9,7 @@ export type DataStore = {
   isDisabled: boolean;
   answerSelected: boolean;
   errMsg: boolean;
-  selectedIndex: (index: number) => void;
+  selectedIndex: (index: number | null) => void;
   setOptions: (option: string) => void;
   setIsAnswer: (answer: string) => void;
   setIsCorrect: (correct: boolean) => void;
@@ -30,7 +30,7 @@ export const useDataStore = create<DataStore>((set) => ({
   answerSelected: false,
   errMsg: false,
 
-  selectedIndex: (index: number) => set((state) => ({selected: state.selected = index })),
+  selectedIndex: (index: number | null) => set((state) => ({selected: state.selected = index })),
   setOptions: (option: string) => set((state) => ({options: state.options  = option })),
   setIsAnswer: (answer: string) => set((state) => ({isAnswer: state.isAnswer  = answer })),
   setIsCorrect: (correct: boolean) => set((state) => ({isCorrect: state.isCorrect  = correct })),
