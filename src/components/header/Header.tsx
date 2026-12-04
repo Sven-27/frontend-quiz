@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { LuSun } from "react-icons/lu";
 import { GoMoon } from "react-icons/go";;
@@ -11,11 +11,7 @@ import type { ResponseAPI } from "../../api/api";
 const Header = () => {
 	const { dark, toggleMode } = themeStore();
 	const location = useLocation();
-	const { questions, fetchQuestions }: ApiProps = useQuestionsStore();
-
-	useEffect(() => {
-		fetchQuestions();
-	}, [fetchQuestions]);
+	const { questions }: ApiProps = useQuestionsStore();
 
 	function setPathName(theme: string){
 		if(location.pathname.split("/").slice(2,3).toString().toLowerCase() === "quiz" || location.pathname.split("/").slice(2, 3).toString().toLowerCase() === "score"){

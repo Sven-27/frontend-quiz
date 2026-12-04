@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import ProgressBar from "../ProgressBar"
 import { useQuestionsStore } from "../../zustand/questionsStore";
 import type { ApiProps } from "../../zustand/questionsStore";
@@ -14,13 +13,9 @@ import SelectButtons from "./buttons/SelectButtons";
 
 const Quiz = () => {
   const location = useLocation();
-  const { questions, fetchQuestions }: ApiProps = useQuestionsStore();
+  const { questions }: ApiProps = useQuestionsStore();
   const { count }: CountStore = useCountStore();
   const { options, isDisabled, errMsg }: DataStore = useDataStore();
-
-  useEffect(() => {
-    fetchQuestions();
-  }, [fetchQuestions]);
 
   return (
     <div className="h-full w-full flex flex-col lg:flex-row z-10 gap-9">

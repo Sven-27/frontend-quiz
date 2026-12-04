@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useScoreStore } from "../../zustand/countStore";
 import type { ScoreStore } from "../../zustand/countStore";
 import { useQuestionsStore } from "../../zustand/questionsStore";
@@ -12,15 +11,9 @@ import Confetti from 'react-confetti';
 
 const Score = () => {
   const { score }: ScoreStore = useScoreStore();
-  const { questions, fetchQuestions }: ApiProps = useQuestionsStore();
+  const { questions }: ApiProps = useQuestionsStore();
   const location = useLocation();
   const { count }: CountStore = useCountStore();
-
-  useEffect(() => {
-    fetchQuestions();
-  }, [fetchQuestions]);
-
-  console.log(count, score);
 
   return (
     <main className="h-full w-full flex flex-col xl:flex-row z-10">

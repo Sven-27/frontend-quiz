@@ -1,15 +1,15 @@
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import { Link } from 'react-router-dom';
 import { useQuestionsStore } from "../../../zustand/questionsStore";
 import type { ResponseAPI } from "../../../api/api";
 import type { ApiProps } from "../../../zustand/questionsStore";
 
 const Themebuttons = () => {
-  const { questions, fetchQuestions }: ApiProps = useQuestionsStore();
+  const { questions }: ApiProps = useQuestionsStore();
   
-  useEffect(() => {
-    fetchQuestions();
-  }, [fetchQuestions]);
+  // useEffect(() => {
+  //   fetchQuestions();
+  // }, [fetchQuestions]);
 
   return (
     <>
