@@ -1,10 +1,12 @@
 
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from "./components/header/Header";
 import Home from "./components/main/Home";
 import Quiz from "./components/main/Quiz";
 import Score from "./components/main/Score";
 import  { themeStore } from './zustand/themeStore';
+import { useQuestionsStore } from './zustand/questionsStore';
 
 type DarkProp = {
   dark: boolean;
@@ -12,6 +14,13 @@ type DarkProp = {
 
 function App() {
   const { dark }: DarkProp = themeStore();
+  const fetchQuestions = useQuestionsStore(
+(state) => state.fetchQuestions
+);
+
+  useEffect(() => {
+    fetchQuestions();
+  }, [fetchQuestions]);
 
   return (
     <BrowserRouter>

@@ -9,14 +9,14 @@ export type DataStore = {
   isDisabled: boolean;
   answerSelected: boolean;
   errMsg: boolean;
-  selectedIndex: Function;
-  setOptions: Function;
-  setIsAnswer: Function;
-  setIsCorrect: Function;
-  setIsSelected: Function;
-  setIsDisabled: Function;
-  setAnswerSelected: Function;
-  setErrMsg: Function;
+  selectedIndex: (index: number) => void;
+  setOptions: (option: string) => void;
+  setIsAnswer: (answer: string) => void;
+  setIsCorrect: (correct: boolean) => void;
+  setIsSelected: (select: boolean) => void;
+  setIsDisabled: (disabled: boolean) => void;
+  setAnswerSelected: (answerChosen: boolean) => void;
+  setErrMsg: (msg: boolean) => void;
 }
 
 // Define states based on selected or button clicks

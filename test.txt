@@ -1,0 +1,18 @@
+import { useEffect } from 'react';
+import { RouterProvider } from 'react-router-dom';
+import router from './router';
+import { useQuestionsStore } from './zustand/questionsStore';
+ 
+function App() {
+const fetchQuestions = useQuestionsStore(
+(state) => state.fetchQuestions
+);
+ 
+useEffect(() => {
+fetchQuestions();
+}, [fetchQuestions]);
+ 
+return <RouterProvider router={router} />;
+}
+ 
+export default App;
