@@ -2,12 +2,9 @@ import axios from 'axios';
 
 const api = axios.create({
   // baseURL: 'https://json-server-fq.onrender.com', // json server on render.com
-  baseURL: '/', // local json file path
-  method: 'GET',
+  baseURL: import.meta.env.BASE_URL, // local json file path
   headers: {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    withCredentials: false,
   },
 });
 
