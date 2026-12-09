@@ -1,4 +1,4 @@
-import { type ResponseAPI } from '../api';
+import { type ResponseAPI } from '../api/api';
 
 export const getTopicByTitle = (
   questions?: ResponseAPI[],

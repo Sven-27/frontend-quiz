@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import api from '../api';
-import type { ResponseAPI } from '../api';
+import api from '../api/api';
+import type { ResponseAPI } from '../api/api';
 
 export type ApiProps = {
   questions?: ResponseAPI[];
