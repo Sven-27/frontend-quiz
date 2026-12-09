@@ -5,7 +5,7 @@ import { GoMoon } from "react-icons/go";;
 import { themeStore } from "../../zustand/themeStore";
 import { useQuestionsStore } from "../../zustand/questionsStore";
 import type { ApiProps } from "../../zustand/questionsStore";
-import type { ResponseAPI } from "../../api/api";
+import type { ResponseAPI } from "../../api";
 import { useCountStore, useScoreStore, type CountStore, type ScoreStore } from "../../zustand/countStore";
 import { useDataStore, type DataStore } from "../../zustand/dataStore";
 

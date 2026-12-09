@@ -1,7 +1,7 @@
 // import { useEffect } from "react";
 import { Link } from 'react-router-dom';
 import { useQuestionsStore } from "../../../zustand/questionsStore";
-import type { ResponseAPI } from "../../../api/api";
+import type { ResponseAPI } from "../../../api";
 import type { ApiProps } from "../../../zustand/questionsStore";
 
 const Themebuttons = () => {

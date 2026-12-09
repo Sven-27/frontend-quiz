@@ -5,7 +5,7 @@ import type { ApiProps } from "../../../zustand/questionsStore";
 import { useCountStore } from "../../../zustand/countStore";
 import type { CountStore } from "../../../zustand/countStore"
 import { useDataStore } from "../../../zustand/dataStore";
-import type { ResponseAPI } from "../../../api/api";
+import type { ResponseAPI } from "../../../api";
 
 const SelectButtons = () => {
   const { questions }: ApiProps = useQuestionsStore();
