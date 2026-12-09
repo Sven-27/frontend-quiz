@@ -1,4 +1,4 @@
-import Themebuttons from "./buttons/Themebuttons"
+import Themebuttons from "./buttons/ThemeButtons"
 
 const Home = () => {
 

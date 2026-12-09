@@ -4,7 +4,7 @@ import api from '../api/api';
 import type { ResponseAPI } from '../api/api';
 
 export type ApiProps = {
-  questions: ResponseAPI[];
+  questions?: ResponseAPI[];
   loading?: boolean;
   error?: string | null;
   fetchQuestions: () => Promise<void>;
@@ -22,12 +22,12 @@ export const useQuestionsStore = create<ApiProps>()(
         fetchQuestions: async () => {
           set({ loading: true, error: null });
           try {
-            const response = await api.get('/quizzes');
-            console.log('Fetched questions:', response.data);
-            set({ questions: response.data, loading: false });
+            const response = await api.get('/data.json');
+            console.log('Fetched questions:', response.data.quizzes);
+            set({ questions: response.data.quizzes, loading: false });
           } catch (error) {
             set({ error: error instanceof Error ? error.message : String(error), loading: false });
-            console.error('Error fetching questions:', error);
+            // console.error('Error fetching questions:', error);
           }
         },
       }),

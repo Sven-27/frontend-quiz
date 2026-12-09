@@ -1,16 +1,15 @@
 import { Link } from "react-router-dom"
-import { useCountStore, useScoreStore } from "../../../zustand/countStore";
-import { useDataStore } from "../../../zustand/dataStore";
-import type { DataStore } from "../../../zustand/dataStore";
-import type { CountStore, ScoreStore } from "../../../zustand/countStore";
+import { useCountStore, useScoreStore, type CountStore, type ScoreStore } from "../../../zustand/countStore";
+import { useDataStore, type DataStore } from "../../../zustand/dataStore";
 
 const ResetButton = () => {
   const { resetCount }: CountStore = useCountStore();
   const { resetScore }: ScoreStore = useScoreStore();
-     const { setOptions, setIsDisabled, 
-             setIsSelected, setAnswerSelected, 
-             setErrMsg, selectedIndex,
-             setIsCorrect, setIsAnswer }: DataStore = useDataStore();
+  const { setOptions, setIsDisabled, 
+          setIsSelected, setAnswerSelected, 
+          setErrMsg, selectedIndex,
+          setIsCorrect, setIsAnswer 
+        }: DataStore = useDataStore();
   return (
     <Link
       to="/frontend-quiz"

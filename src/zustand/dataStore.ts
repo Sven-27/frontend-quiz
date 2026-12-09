@@ -30,13 +30,13 @@ export const useDataStore = create<DataStore>((set) => ({
   answerSelected: false,
   errMsg: false,
 
-  selectedIndex: (index: number | null) => set((state) => ({selected: state.selected = index })),
-  setOptions: (option: string) => set((state) => ({options: state.options  = option })),
-  setIsAnswer: (answer: string) => set((state) => ({isAnswer: state.isAnswer  = answer })),
-  setIsCorrect: (correct: boolean) => set((state) => ({isCorrect: state.isCorrect  = correct })),
-  setIsSelected: (select: boolean) => set((state) => ({isSelected: state.isSelected  = select })),
-  setIsDisabled: (disabled: boolean) => set((state) => ({isDisabled: state.isDisabled  = disabled })),
-  setAnswerSelected: (answerChosen: boolean) => set((state) => ({answerSelected: state.answerSelected  = answerChosen })),
-  setErrMsg: (msg: boolean) => set((state) => ({errMsg: state.errMsg  = msg })),
+  selectedIndex: (index: number | null) => set(() => ({selected: index })),
+  setOptions: (option: string) => set(() => ({options: option })),
+  setIsAnswer: (answer: string) => set(() => ({isAnswer: answer })),
+  setIsCorrect: (correct: boolean) => set(() => ({isCorrect: correct })),
+  setIsSelected: (select: boolean) => set(() => ({isSelected: select })),
+  setIsDisabled: (disabled: boolean) => set(() => ({isDisabled: disabled })),
+  setAnswerSelected: (answerChosen: boolean) => set(() => ({answerSelected:  answerChosen })),
+  setErrMsg: (msg: boolean) => set(() => ({errMsg: msg })),
 })
 )

@@ -7,14 +7,10 @@ import type { ApiProps } from "../../../zustand/questionsStore";
 const Themebuttons = () => {
   const { questions }: ApiProps = useQuestionsStore();
   
-  // useEffect(() => {
-  //   fetchQuestions();
-  // }, [fetchQuestions]);
-
   return (
     <>
       {
-        (questions).map((topic: ResponseAPI, index: number) => (
+        (questions)?.map((topic: ResponseAPI, index: number) => (
           <Link 
             key={index} 
             to={`/frontend-quiz/quiz/${topic.title}`} 

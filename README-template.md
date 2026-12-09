@@ -1,14 +1,7 @@
 # Frontend Mentor - Frontend quiz app
 
-![Design preview for the Frontend quiz app coding challenge](./preview.jpg)
+![Design preview for the Frontend quiz app coding challenge](./src/assets/images/frontend%20quiz.png)
 
-## Welcome! 👋
-
-Thanks for purchasing this premium Frontend Mentor coding challenge.
-
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
-
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
 
 ## The challenge
 

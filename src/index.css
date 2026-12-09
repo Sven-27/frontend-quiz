@@ -89,22 +89,13 @@
 				content: "";
 				@apply 
 					bg-[url('/src/assets/images/pattern-background-mobile-dark.svg')] 
-					bg-no-repeat
-					absolute
-					top-0
-					left-0
-					w-full
-					h-full
-					bg-contain
-					z-[0];
+					
 			} 
 			@media only screen and (width >= 768px){
 				&:before{
 				content: "";
 				@apply 
 					bg-[url('/src/assets/images/pattern-background-tablet-dark.svg')] 
-					w-[75%]
-					translate-x-[-15%];
 			} 
 			}
 			@media only screen and (width >= 1024px){
@@ -113,10 +104,6 @@
 				content: "";
 				@apply 
 					bg-[url('/src/assets/images/pattern-background-desktop-dark.svg')] 
-					absolute
-					w-[1440px]
-					h-[960px]
-					translate-x-0;
 			} 
 			}
 		}
