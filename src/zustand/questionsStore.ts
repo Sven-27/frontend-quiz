@@ -22,7 +22,7 @@ export const useQuestionsStore = create<ApiProps>()(
         fetchQuestions: async () => {
           set({ loading: true, error: null });
           try {
-            const response = await api.get('/data.json');
+            const response = await api.get('data/data.json');
             console.log('Fetched questions:', response.data.quizzes);
             set({ questions: response.data.quizzes, loading: false });
           } catch (error) {
