@@ -50,6 +50,7 @@ const SelectButtons = () => {
           Object.entries(topic.questions[count - 1].options).map(([key, option], index) => (
             <button 
               key={index} 
+              aria-pressed={selected === index}
               onClick={() => { 
                 selectedIndex(index); 
                 setOptions(String(option)); 

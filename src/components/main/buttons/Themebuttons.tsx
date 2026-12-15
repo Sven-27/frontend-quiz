@@ -4,7 +4,7 @@ import { useQuestionsStore } from "../../../zustand/questionsStore";
 import type { ResponseAPI } from "../../../api/api";
 import type { ApiProps } from "../../../zustand/questionsStore";
 
-const Themebuttons = () => {
+const ThemeButtons = () => {
   const { questions }: ApiProps = useQuestionsStore();
   
   return (
@@ -25,4 +25,4 @@ const Themebuttons = () => {
   )
 }
 
-export default Themebuttons
+export default ThemeButtons

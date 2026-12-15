@@ -19,6 +19,7 @@ export type DataStore = {
   setAnswerSelected: (answerChosen: boolean) => void;
   setErrMsg: (msg: boolean) => void;
   submitAnswer: () => void;
+  resetQuestion: () => void;
 }
 
 // Define states based on selected or button clicks
@@ -41,26 +42,39 @@ export const useDataStore = create<DataStore>((set, get) => ({
   setAnswerSelected: (answerChosen: boolean) => set(() => ({answerSelected:  answerChosen })),
   setErrMsg: (msg: boolean) => set(() => ({errMsg: msg })),
 
-      submitAnswer: () => {
-      const { options, isAnswer } = get();
+     submitAnswer: () => {
+  const { options, isAnswer } = get();
 
-      if (!options) {
-        set({ errMsg: true });
-        return;
-      }
+  if (!options) {
+    set({ errMsg: true });
+    return;
+  }
 
-      const isCorrect = options === isAnswer;
+  const isCorrect = options === isAnswer;
 
+  set({
+    isCorrect,
+    isSelected: true,
+    isDisabled: true,
+    answerSelected: true,
+    errMsg: false,
+  });
+
+  if (isCorrect) {
+    useScoreStore.getState().incrementScore();
+  }
+},
+    resetQuestion: () => {
       set({
-        isCorrect,
-        isSelected: true,
-        isDisabled: true,
+        selected: null, 
+        options: "",
+        isAnswer: "",
+        isCorrect: false,
+        isSelected: false,  
+        isDisabled: false,
+        answerSelected: false,
         errMsg: false,
       });
-
-      if (isCorrect) {
-        useScoreStore.getState().incrementScore();
-      }
-    },
+    }
   })
 )

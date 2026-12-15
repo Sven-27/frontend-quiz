@@ -1,3 +1,4 @@
+import { useRef, useEffect } from 'react';
 import { useParams } from "react-router-dom";
 import Confetti from "react-confetti";
 
@@ -18,13 +19,21 @@ const Score = () => {
   const { questions }: ApiProps = useQuestionsStore();
   const { title } = useParams<{ title: string }>();
   const topic = getTopicByTitle(questions ?? [], title);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+  headingRef.current?.focus();
+}, []);
 
   return (
     <main className="h-full w-full flex flex-col xl:flex-row z-10">
       {score === count && <Confetti />}
 
       <section className="mb-[clamp(40px,4vw,64px)] xl:w-1/2">
-        <h1 className="text-[clamp(40px,4vw,64px)] text-blue-900 dark:text-white font-light leading-12 lg:leading-13 xl:leading-18">
+        <h1 
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-[clamp(40px,4vw,64px)] text-blue-900 dark:text-white font-light leading-12 lg:leading-13 xl:leading-18">
           Quiz completed
           <br />
           <span className="font-medium">You scored...</span>
@@ -32,7 +41,9 @@ const Score = () => {
       </section>
 
       <section className="xl:w-1/2">
-        <div className="flex flex-col items-center bg-white dark:bg-blue-850 p-[clamp(32px,4vw,48px)] mb-[clamp(16px,4vw,24px)] rounded-xl md:rounded-3xl shadow-lg">
+        <div
+          aria-live="polite" 
+          className="flex flex-col items-center bg-white dark:bg-blue-850 p-[clamp(32px,4vw,48px)] mb-[clamp(16px,4vw,24px)] rounded-xl md:rounded-3xl shadow-lg">
           
           {topic && (
             <div className="flex items-center gap-3 mb-6">
