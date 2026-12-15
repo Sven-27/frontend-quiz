@@ -1,14 +1,14 @@
 import { Link, useParams } from "react-router-dom"
-import { useCountStore } from "../../../zustand/countStore";
-import { useDataStore } from "../../../zustand/dataStore";
-import type { DataStore } from "../../../zustand/dataStore";
-import type { CountStore } from "../../../zustand/countStore";
+import { 
+  useCountStore, type CountStore,
+  useNextQuestionStore, type NextQuestionStore
+ } from "../../../zustand/countStore";
+
 
 const CountButton = () => {
-   const { count, incrementCount }: CountStore = useCountStore();
-   const { setOptions, setIsDisabled, 
-           setIsSelected, setAnswerSelected, 
-           setErrMsg, selectedIndex }: DataStore = useDataStore();
+   const { count }: CountStore = useCountStore();
+   const { nextQuestion }: NextQuestionStore = useNextQuestionStore();
+
    const { title } = useParams<{ title: string }>();
    
   return (
@@ -26,13 +26,7 @@ const CountButton = () => {
             type="button" 
             className="mt-3 w-full py-4 bg-purple-600 hover:bg-purple-400 text-white font-regular rounded-xl lg:rounded-3xl shadow-xl transition"
             onClick={() => {  
-              incrementCount();
-              setIsDisabled(false); 
-              setIsSelected(false);
-              setAnswerSelected(false);
-              setOptions("");
-              setErrMsg(false);
-              selectedIndex(null);
+              nextQuestion();
             }}
           >
             <span className="text-[clamp(16px,2vw,24px)]">Next Question</span>

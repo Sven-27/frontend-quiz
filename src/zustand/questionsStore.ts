@@ -23,11 +23,9 @@ export const useQuestionsStore = create<ApiProps>()(
           set({ loading: true, error: null });
           try {
             const response = await api.get('data.json');
-            console.log('Fetched questions:', response.data.quizzes);
             set({ questions: response.data.quizzes, loading: false });
           } catch (error) {
             set({ error: error instanceof Error ? error.message : String(error), loading: false });
-            // console.error('Error fetching questions:', error);
           }
         },
       }),

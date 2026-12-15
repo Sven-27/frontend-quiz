@@ -4,7 +4,8 @@ import ProgressBar from "../ProgressBar";
 import { useQuestionsStore } from "../../zustand/questionsStore";
 import type { ApiProps } from "../../zustand/questionsStore";
 import { useCountStore } from "../../zustand/countStore";
-import type { CountStore } from "../../zustand/countStore";
+import { useScoreStore } from "../../zustand/countStore";
+import type { CountStore , ScoreStore} from "../../zustand/countStore";
 import { useDataStore } from "../../zustand/dataStore";
 import type { DataStore } from "../../zustand/dataStore";
 import SubmitButton from "./buttons/SubmitButton";
@@ -15,6 +16,7 @@ import { getTopicByTitle } from "../../utils/getTopic";
 const Quiz = () => {
   const { questions }: ApiProps = useQuestionsStore();
   const { count }: CountStore = useCountStore();
+  const { score }: ScoreStore = useScoreStore();
   const { options, isDisabled, errMsg }: DataStore = useDataStore();
   const { title } = useParams<{ title: string }>();
   const questionRef = useRef<HTMLHeadingElement>(null);
@@ -23,6 +25,10 @@ const Quiz = () => {
   useEffect(() => {
       questionRef.current?.focus();
     }, [currentQuestion]);
+
+    console.log("Current Question:", currentQuestion);
+    console.log("Current Count:", count);
+    console.log("Current Score:", score);
 
   return (
     <div className="h-full w-full flex flex-col lg:flex-row z-10 gap-9">
@@ -33,6 +39,7 @@ const Quiz = () => {
         <h1 
           className="text-[clamp(20px,4vw,36px)] leading-[1.2] lg:max-w-[20ch] font-medium my-4 text-blue-900 font-light dark:text-gray-200"
           ref={questionRef}
+          tabIndex={-1}
         >
           {
             getTopicByTitle(questions ?? [], title)?.questions[count - 1]?.question

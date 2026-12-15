@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useScoreStore } from './countStore';
 
 export type DataStore = {
   selected: null | number;
@@ -17,10 +18,11 @@ export type DataStore = {
   setIsDisabled: (disabled: boolean) => void;
   setAnswerSelected: (answerChosen: boolean) => void;
   setErrMsg: (msg: boolean) => void;
+  submitAnswer: () => void;
 }
 
 // Define states based on selected or button clicks
-export const useDataStore = create<DataStore>((set) => ({
+export const useDataStore = create<DataStore>((set, get) => ({
   selected: null,
   options: "",
   isAnswer: "",
@@ -38,5 +40,27 @@ export const useDataStore = create<DataStore>((set) => ({
   setIsDisabled: (disabled: boolean) => set(() => ({isDisabled: disabled })),
   setAnswerSelected: (answerChosen: boolean) => set(() => ({answerSelected:  answerChosen })),
   setErrMsg: (msg: boolean) => set(() => ({errMsg: msg })),
-})
+
+      submitAnswer: () => {
+      const { options, isAnswer } = get();
+
+      if (!options) {
+        set({ errMsg: true });
+        return;
+      }
+
+      const isCorrect = options === isAnswer;
+
+      set({
+        isCorrect,
+        isSelected: true,
+        isDisabled: true,
+        errMsg: false,
+      });
+
+      if (isCorrect) {
+        useScoreStore.getState().incrementScore();
+      }
+    },
+  })
 )

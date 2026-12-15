@@ -46,7 +46,7 @@ function App() {
 
   return (
     <BrowserRouter>
-     <div className={`container w-screen h-screen 2xl:max-h-[960px] overflow-hidden bg-grey-50 dark:bg-blue-900 flex flex-col items-center  relative px-[24px] lg:px-[8rem] py-[16px] ${dark ? 'dark' : ''}`}>
+     <div className={`container w-screen min-h-screen 2xl:max-h-[960px] overflow-hidden bg-grey-50 dark:bg-blue-900 flex flex-col items-center  relative px-[24px] lg:px-[8rem] py-[16px] ${dark ? 'dark' : ''}`}>
         <Header />
           <Routes>
             <Route path="/frontend-quiz" element={<Home />} />

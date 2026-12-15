@@ -6,21 +6,13 @@ import { themeStore } from "../../zustand/themeStore";
 import { useQuestionsStore } from "../../zustand/questionsStore";
 import type { ApiProps } from "../../zustand/questionsStore";
 import type { ResponseAPI } from "../../api/api";
-import { useCountStore, useScoreStore, type CountStore, type ScoreStore } from "../../zustand/countStore";
-import { useDataStore, type DataStore } from "../../zustand/dataStore";
-
+import { useResetStore, type ResetStore } from "../../zustand/resetStore";
 
 const Header = () => {
 	const { dark, toggleMode } = themeStore();
 	const location = useLocation();
 	const { questions }: ApiProps = useQuestionsStore();
-   const { resetCount }: CountStore = useCountStore();
-    const { resetScore }: ScoreStore = useScoreStore();
-    const { setOptions, setIsDisabled, 
-            setIsSelected, setAnswerSelected, 
-            setErrMsg, selectedIndex,
-            setIsCorrect, setIsAnswer 
-          }: DataStore = useDataStore();
+	const { resetAll }: ResetStore = useResetStore();
 
 	function setPathName(theme: string){
 		if(location.pathname.split("/").slice(2,3).toString().toLowerCase() === "quiz" || location.pathname.split("/").slice(2, 3).toString().toLowerCase() === "score"){
@@ -38,16 +30,7 @@ const Header = () => {
 								<Link 
                   to="/frontend-quiz/" key={index} className="flex items-center gap-4"
                   onClick={() => {
-                    resetCount();
-                    resetScore();
-                    setIsDisabled(false);
-                    setIsSelected(false);
-                    setAnswerSelected(false);
-                    setOptions("");
-                    setErrMsg(false);
-                    selectedIndex(null);
-                    setIsCorrect(false);
-                    setIsAnswer("");
+                    resetAll();
                   }}
                 >
 									<img src={topic.icon} alt={`${topic.title} icon`} className={`bg-white size-[clamp(28px,6vw,40px)] p-1 lg:p-[5px] rounded-lg ${topic['icon-bg']}`} />
