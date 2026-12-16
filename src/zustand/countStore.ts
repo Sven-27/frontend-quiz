@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { useDataStore } from "./dataStore";
 
 export type CountStore = {
   count: number;
@@ -7,15 +6,10 @@ export type CountStore = {
   resetCount: () => void;
 };
 
-
 export type ScoreStore = {
   score: number;
   incrementScore:() => void;
   resetScore: () => void;
-};
-
-export type NextQuestionStore = {
-  nextQuestion: () => void;
 };
 
 export const useCountStore = create<CountStore>((set) => ({
@@ -29,11 +23,3 @@ export const useScoreStore = create<ScoreStore>((set) => ({
   incrementScore:() => set((state) => ({ score: state.score + 1 })),
   resetScore:() => set({ score: 0})
 }));
-
-export const useNextQuestionStore =
-  create<NextQuestionStore>(() => ({
-    nextQuestion: () => {
-      useCountStore.getState().incrementCount();
-      useDataStore.getState().resetQuestion();
-    }
-  }));

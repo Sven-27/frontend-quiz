@@ -1,13 +1,10 @@
 import { Link, useParams } from "react-router-dom"
-import { 
-  useCountStore, type CountStore,
-  useNextQuestionStore, type NextQuestionStore
- } from "../../../zustand/countStore";
-
+import { useActionStore, type ActionStore } from "../../../zustand/actionStore";
+import { useCountStore, type CountStore } from "../../../zustand/countStore";
 
 const CountButton = () => {
-   const { count }: CountStore = useCountStore();
-   const { nextQuestion }: NextQuestionStore = useNextQuestionStore();
+  const { count }: CountStore = useCountStore();
+   const { nextQuestion }: ActionStore = useActionStore();
 
    const { title } = useParams<{ title: string }>();
    

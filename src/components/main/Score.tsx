@@ -1,15 +1,12 @@
 import { useRef, useEffect } from 'react';
 import { useParams } from "react-router-dom";
 import Confetti from "react-confetti";
-
 import { useScoreStore } from "../../zustand/countStore";
 import { useCountStore } from "../../zustand/countStore";
 import { useQuestionsStore } from "../../zustand/questionsStore";
-
 import type { ScoreStore } from "../../zustand/countStore";
 import type { CountStore } from "../../zustand/countStore";
 import type { ApiProps } from "../../zustand/questionsStore";
-
 import ResetButton from "./buttons/ResetButton";
 import { getTopicByTitle } from "../../utils/getTopic";
 
